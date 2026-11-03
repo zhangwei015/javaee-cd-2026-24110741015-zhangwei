@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>教练主页</title>
+</head>
+<body style="padding: 20px; font-family: Arial;">
+<h2>教练主页</h2>
+
+<h3>我的预约申请</h3>
+<table border="1" cellpadding="8" style="border-collapse: collapse;">
+    <tr><th>预约ID</th><th>学员ID</th><th>日期</th><th>时间段</th><th>状态</th><th>操作</th></tr>
+    <tr th:each="a : ${appointments}">
+        <td th:text="${a.id}"></td>
+        <td th:text="${a.studentId}"></td>
+        <td th:text="${a.appointDate}"></td>
+        <td th:text="${a.timeSlot}"></td>
+        <td th:text="${a.status}"></td>
+        <td>
+            <a th:if="${a.status == 'PENDING'}" th:href="@{/coach/confirm/{id}(id=${a.id})}">通过</a>
+            <a th:if="${a.status == 'PENDING'}" th:href="@{/coach/reject/{id}(id=${a.id})}">拒绝</a>
+            <span th:if="${a.status != 'PENDING'}">已处理</span>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
