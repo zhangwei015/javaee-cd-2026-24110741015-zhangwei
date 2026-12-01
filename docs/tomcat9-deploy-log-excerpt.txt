@@ -1,0 +1,16 @@
+01-Dec-2026 20:34:51.529 信息 [main] org.apache.catalina.startup.VersionLoggerListener.log CATALINA_HOME:     D:\apache-tomcat-9.0.124
+01-Dec-2026 20:34:51.853 信息 [main] org.apache.catalina.core.StandardService.startInternal 正在启动服务[Catalina]
+01-Dec-2026 20:34:51.884 信息 [main] org.apache.catalina.startup.HostConfig.deployWAR 正在部署web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]
+01-Dec-2026 20:34:54.010 信息 [main] org.apache.catalina.startup.HostConfig.deployWAR web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]的部署已在[2,126]ms内完成
+01-Dec-2026 20:34:54.058 信息 [main] org.apache.catalina.startup.HostConfig.deployDirectory Web应用程序目录[D:\apache-tomcat-9.0.124\webapps\docs]的部署已在[47]毫秒内完成
+01-Dec-2026 20:34:54.789 信息 [main] org.apache.catalina.startup.HostConfig.deployDirectory Web应用程序目录[D:\apache-tomcat-9.0.124\webapps\examples]的部署已在[730]毫秒内完成
+01-Dec-2026 20:34:54.838 信息 [main] org.apache.catalina.startup.HostConfig.deployDirectory Web应用程序目录[D:\apache-tomcat-9.0.124\webapps\host-manager]的部署已在[48]毫秒内完成
+01-Dec-2026 20:34:54.888 信息 [main] org.apache.catalina.startup.HostConfig.deployDirectory Web应用程序目录[D:\apache-tomcat-9.0.124\webapps\manager]的部署已在[48]毫秒内完成
+01-Dec-2026 20:34:54.924 信息 [main] org.apache.catalina.startup.HostConfig.deployDirectory Web应用程序目录[D:\apache-tomcat-9.0.124\webapps\ROOT]的部署已在[36]毫秒内完成
+01-Dec-2026 20:34:54.947 信息 [main] org.apache.catalina.startup.Catalina.start [3122]毫秒后服务器启动
+01-Dec-2026 20:36:25.341 信息 [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR 正在部署web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]
+01-Dec-2026 20:36:27.163 信息 [Catalina-utility-2] org.apache.catalina.startup.HostConfig.deployWAR web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]的部署已在[1,822]ms内完成
+01-Dec-2026 20:39:58.049 信息 [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployWAR 正在部署web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]
+01-Dec-2026 20:39:59.854 信息 [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployWAR web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]的部署已在[1,805]ms内完成
+01-Dec-2026 20:41:00.258 信息 [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployWAR 正在部署web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]
+01-Dec-2026 20:41:01.926 信息 [Catalina-utility-1] org.apache.catalina.startup.HostConfig.deployWAR web应用程序存档文件[D:\apache-tomcat-9.0.124\webapps\driving-school.war]的部署已在[1,668]ms内完成
