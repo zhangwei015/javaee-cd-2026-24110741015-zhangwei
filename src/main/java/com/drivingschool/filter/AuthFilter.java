@@ -17,7 +17,7 @@ import java.util.Set;
 public class AuthFilter implements Filter {
 
     private static final Set<String> WHITE_LIST = new HashSet<String>(Arrays.asList(
-            "/login", "/logout", "/health", "/index.jsp", "/favicon.ico"
+            "/login", "/logout", "/health", "/hello", "/index.jsp", "/favicon.ico"
     ));
 
     @Override
