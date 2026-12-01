@@ -1,0 +1,7 @@
+<%@ page pageEncoding="UTF-8" %>
+    </main>
+    <footer class="footer">
+        <span>JavaEE8（javax.*）+ Tomcat 9 + MySQL 8 · 未引入 Jakarta EE / Spring Boot</span>
+    </footer>
+</body>
+</html>
