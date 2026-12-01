@@ -1,17 +1,31 @@
 package com.drivingschool.entity;
 
-public class Coach {
-    private Integer id;
-    private Integer userId;
-    private String licenseType;
-    private Integer yearsOfExperience;
+import java.util.Date;
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
-    public Integer getUserId() { return userId; }
-    public void setUserId(Integer userId) { this.userId = userId; }
-    public String getLicenseType() { return licenseType; }
-    public void setLicenseType(String licenseType) { this.licenseType = licenseType; }
-    public Integer getYearsOfExperience() { return yearsOfExperience; }
-    public void setYearsOfExperience(Integer yearsOfExperience) { this.yearsOfExperience = yearsOfExperience; }
+/** 教练实体，对应 coach 表 */
+public class Coach {
+    private Long id;
+    private String name;
+    private String phone;
+    private String subject;
+    private Integer dailyLimit;
+    private Date createTime;
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+
+    public String getName() { return name; }
+    public void setName(String name) { this.name = name; }
+
+    public String getPhone() { return phone; }
+    public void setPhone(String phone) { this.phone = phone; }
+
+    public String getSubject() { return subject; }
+    public void setSubject(String subject) { this.subject = subject; }
+
+    public Integer getDailyLimit() { return dailyLimit; }
+    public void setDailyLimit(Integer dailyLimit) { this.dailyLimit = dailyLimit; }
+
+    public Date getCreateTime() { return createTime; }
+    public void setCreateTime(Date createTime) { this.createTime = createTime; }
 }
