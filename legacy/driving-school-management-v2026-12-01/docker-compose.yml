@@ -1,0 +1,42 @@
+version: "3.8"
+
+# 一键启动：MySQL8 容器 + Tomcat9 应用容器
+# 用法：先 mvn clean package 打出 WAR，再 docker compose up -d --build
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: driving-school-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: driving_school
+      MYSQL_USER: driving
+      MYSQL_PASSWORD: driving123
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    volumes:
+      # 首次启动自动执行初始化脚本（建库建表 + 测试数据）
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: driving-school-app
+    environment:
+      # 容器内通过服务名 mysql 访问数据库，覆盖 DBUtil 默认配置
+      DB_URL: jdbc:mysql://mysql:3306/driving_school?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false
+      DB_USER: driving
+      DB_PASSWORD: driving123
+    ports:
+      - "8080:8080"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:

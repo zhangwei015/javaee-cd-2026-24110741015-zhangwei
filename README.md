@@ -1,6 +1,9 @@
-# 驾校学员预约与成绩管理系统（driving-school）
+# 驾校学员预约与成绩管理系统
 
 JavaEE 课程个人项目：面向驾校的学员、教练、练车预约与考试成绩管理。
+
+- **仓库地址**：https://github.com/zhangwei015/javaee-cd-2026-24110741057-zhangwei
+- **仓库命名**：`javaee-cd-年份-学号-姓名拼音` → `javaee-cd-2026-24110741057-zhangwei`
 
 **技术栈（严格遵循课程基线）：JavaEE 8（`javax.servlet.*`）+ Tomcat 9 + JDK 8 + Maven 3.9 + MySQL 8 + JSP/JSTL + JDBC。**
 
@@ -40,6 +43,22 @@ src/main/webapp
 db/schema.sql、db/data.sql
 ```
 
+## 仓库结构
+
+```
+javaee-cd-2026-24110741057-zhangwei/
+├── src/                  # 主工程源码（完整版实现：过滤链 + Service 校验 + /WEB-INF/views 视图）
+├── db/                   # schema.sql 建表 + data.sql 测试数据
+├── docs/                 # 运行与部署证据（界面截图、Tomcat 9 部署日志摘录）
+├── pom.xml / Dockerfile / docker-compose.yml
+├── README.md / DEPLOY.md
+├── 实验报告-JavaEE8驾校预约与成绩管理系统.docx   # 八次实验课程报告
+└── legacy/
+    └── driving-school-management-v2026-12-01/    # 早期版本实现（原样归档，含其 sql/ 与 webapp 根目录 JSP）
+```
+
+> `legacy/` 为迁移前的旧仓库 `driving-school-management` 的完整快照，仅供追溯，不参与主工程 Maven 构建；根目录 `src/` 为最终提交版本。
+
 ## 本地开发启动
 
 ```bash
@@ -75,6 +94,6 @@ copy target\driving-school.war D:\apache-tomcat-9.0.124\webapps\
 
 ## 实验报告与证据
 
-- 8 次实验报告：见仓库外交付的《JavaEE课程实验报告（实验一~实验八）.docx》；
+- 8 次实验报告：《实验报告-JavaEE8驾校预约与成绩管理系统.docx》（仓库根目录）；
 - 界面与部署证据截图：`docs/images/`；
 - Tomcat 9 部署日志摘录：`docs/tomcat9-deploy-log-excerpt.txt`。
