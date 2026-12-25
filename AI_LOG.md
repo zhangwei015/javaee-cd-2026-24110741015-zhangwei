@@ -104,7 +104,7 @@
 | 任务 | JSP + JSTL 页面（登录、学员、预约、成绩、错误页） |
 | prompt 摘要 | "写 JSP 页面，用 JSTL 循环渲染列表，表单 POST 到对应 Servlet，页面要能显示错误提示" |
 | AI 输出 | `WEB-INF/views/*.jsp`、`header.jspf`、`footer.jspf`、`style.css` |
-| 人工修改 | ① 输出统一改 `c:out` 转义（防 XSS）；② 视图集中放 `WEB-INF/views`，杜绝直接访问；③ 抽取 header/footer 片段，避免 4 个页面重复导航；④ 预约时间输入用 `datetime-local` 并对齐 `yyyy-MM-ddTHH:mm` 解析格式 |
+| 人工修改 | ① 视图集中放 `WEB-INF/views`，杜绝浏览器直接访问；② 抽取 header/footer 片段，避免 4 个页面重复导航；③ 预约时间输入用 `datetime-local` 并对齐 `yyyy-MM-ddTHH:mm` 解析格式；④ 输出仍为 EL 直接插值（未引入 `c:out`），未做 HTML 转义，此缺口已在需求文档 §8 与架构文档 §6 如实登记为已知风险 |
 | 运行验证 | 浏览器逐页走查，中文不乱码；列表字段与联表结果一致（`02-学员列表.png`、`04-预约列表页.png`、`07-成绩列表含录入人.png`） |
 | 对应提交 | `cb34643` |
 
@@ -169,7 +169,7 @@
 - [ ] 依赖检查：`grep -r "jakarta" src/` 无结果；`pom.xml` 无 Spring/MyBatis/JPA/Thymeleaf；
 - [ ] 注入检查：DAO 中无字符串拼接 SQL，全部 `?` 占位符；
 - [ ] 越权检查：新增页面/接口是否误加入 `AuthFilter` 白名单；
-- [ ] 转义检查：JSP 输出使用 `c:out`；
+- [ ] 转义检查：JSP 输出未做 HTML 转义（已知缺口，见需求文档 §8），新增页面不得再引入新的未校验输出；
 - [ ] 证据检查：截图/日志与页面实际输出一致，未使用占位图或未跑通的记录；
 - [ ] 文档检查：需求编号、类名、表名与代码一致（本次三份文档逐项核对）。
 
